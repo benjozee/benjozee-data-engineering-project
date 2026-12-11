@@ -3,3 +3,14 @@
 __pycache__/
 *.pyc
 logs/
+
+# Raw datasets
+data/
+
+# Backup files
+ingestion/extract_data copy.py
+
+# Generated dbt files
+dbt_project/target/
+dbt_project/logs/
+dbt_project/dbt_packages/

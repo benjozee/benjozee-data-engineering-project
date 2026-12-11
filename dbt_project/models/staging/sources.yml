@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: retail_source
+    database: retail_dw
+    schema: staging
+
+    tables:
+      - name: customers
+      - name: addresses
+      - name: categories
+      - name: products
+      - name: orders
+      - name: order_items
+      - name: payments
