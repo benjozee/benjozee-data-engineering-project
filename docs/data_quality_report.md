@@ -90,4 +90,4 @@ Source data exploration identifies potential data issues, Python ingestion suppo
 
 The successful dbt build demonstrates that all configured data tests passed at the time of execution.
 
-Further improvements could include automated monitoring of data freshness, referential integrity tests, accepted-value tests and additional business-rule validations.
+Further improvements could include automated monitoring of data freshness, referential integrity tests, accepted-value tests and additional business-rule validations.git status
