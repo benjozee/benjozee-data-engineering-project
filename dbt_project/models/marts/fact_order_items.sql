@@ -33,16 +33,23 @@ SELECT
     o.status AS order_status,
 
     oi.created_at,
-    oi.updated_at
+GREATEST(
+    COALESCE(oi.updated_at, '1900-01-01'::timestamp),
+    COALESCE(o.updated_at, '1900-01-01'::timestamp)
+) AS updated_at
 
 FROM {{ ref('stg_order_items') }} oi
 
 INNER JOIN {{ ref('stg_orders') }} o
     ON oi.order_id = o.order_id
 
+
 {% if is_incremental() %}
 
-WHERE oi.updated_at >= (
+WHERE GREATEST(
+    COALESCE(oi.updated_at, '1900-01-01'::timestamp),
+    COALESCE(o.updated_at, '1900-01-01'::timestamp)
+) >= (
     SELECT COALESCE(
         MAX(updated_at),
         '1900-01-01'::timestamp
